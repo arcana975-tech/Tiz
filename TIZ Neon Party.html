@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TIZ Neon Party</title>
+  <style>
+    :root {
+      --bg: #070712;
+      --card: #12122b;
+      --card-2: #181838;
+      --border: rgba(139, 92, 246, 0.28);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --pink: #ec4899;
+      --purple: #8b5cf6;
+      --cyan: #22d3ee;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --glow-pink: 0 0 22px rgba(236, 72, 153, 0.35);
+      --glow-purple: 0 0 24px rgba(139, 92, 246, 0.32);
+      --glow-cyan: 0 0 20px rgba(34, 211, 238, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(139, 92, 246, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(236, 72, 153, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(34, 211, 238, 0.10), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      padding: 14px 16px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.22), rgba(139, 92, 246, 0.25));
+      border: 1px solid rgba(236, 72, 153, 0.55);
+      box-shadow: var(--glow-pink);
+    }
+
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--cyan);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .lang-btn {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(139, 92, 246, 0.18));
+      border-color: rgba(34, 211, 238, 0.45);
+      font-size: 0.8rem;
+      padding: 8px 10px;
+    }
+
+    .vip-banner {
+      background: linear-gradient(125deg, #1d1646 0%, #2b1343 55%, #132347 100%);
+      border: 1px solid rgba(236, 72, 153, 0.45);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--glow-purple);
+    }
+
+    .vip-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0 0 3px;
+      background: linear-gradient(90deg, #fff, #f9a8d4, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .vip-sub {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .players-pill {
+      align-self: flex-start;
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--glow-pink);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mode-card {
+      background: linear-gradient(180deg, rgba(24, 24, 56, 0.92) 0%, rgba(13, 13, 34, 0.96) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      cursor: pointer;
+      min-height: 148px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+    }
+
+    .mode-card:hover {
+      border-color: rgba(236, 72, 153, 0.65);
+      box-shadow: var(--glow-purple);
+    }
+
+    .mode-card:active {
+      transform: scale(0.98);
+    }
+
+    .mode-art {
+      font-size: 2.35rem;
+      line-height: 1.1;
+    }
+
+    .mode-name-top {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .mode-name-main {
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .c-pink { color: #f472b6; }
+    .c-cyan { color: #67e8f9; }
+    .c-purple { color: #c4b5fd; }
+    .c-amber { color: #fcd34d; }
+    .c-red { color: #f87171; }
+    .c-green { color: #4ade80; }
+
+    .setup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .setup-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin: 0;
+      text-align: center;
+      flex: 1;
+    }
+
+    .intensity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .intensity-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .intensity-card.active {
+      border-color: var(--pink);
+      box-shadow: var(--glow-pink);
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.12), rgba(139, 92, 246, 0.12));
+    }
+
+    .intensity-icon {
+      font-size: 2.2rem;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .intensity-info h3 {
+      margin: 0 0 4px;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .intensity-info p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .primary-cta {
+      margin-top: auto;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 18px;
+      border: none;
+      background: linear-gradient(135deg, #ec4899, #d946ef);
+      color: #fff;
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: var(--glow-pink);
+    }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #e9d5ff;
+    }
+
+    .tag.hot {
+      background: rgba(236, 72, 153, 0.22);
+      border-color: rgba(236, 72, 153, 0.6);
+      color: #fbcfe8;
+    }
+
+    .tag.cyan {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: rgba(34, 211, 238, 0.5);
+      color: #a5f3fc;
+    }
+
+    .tag.amber {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
+
+    .play-card {
+      flex: 1;
+      min-height: 295px;
+      background: linear-gradient(165deg, rgba(24, 24, 58, 0.95) 0%, rgba(11, 11, 28, 0.98) 100%);
+      border: 1.5px solid rgba(139, 92, 246, 0.45);
+      border-radius: 26px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      box-shadow: var(--glow-purple);
+      cursor: pointer;
+    }
+
+    .card-kicker {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+    }
+
+    .card-prompt {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.38;
+      margin: 0;
+      color: #fff;
+    }
+
+    .card-sub {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .forfeit-banner {
+      margin-top: 4px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .sub-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .mini-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .mini-btn.selected {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.18);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .mini-btn.pink {
+      border-color: var(--pink);
+      background: rgba(236, 72, 153, 0.2);
+    }
+
+    .drink-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .bottom-controls {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .next-btn {
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: var(--glow-pink);
+    }
+
+    .timer-num {
+      font-size: 3.4rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--cyan);
+    }
+
+    .timer-num.danger {
+      color: var(--red);
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .team-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .team-score {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+
+    .playing-card-visual {
+      width: 112px;
+      height: 156px;
+      border-radius: 16px;
+      background: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 12px;
+      font-weight: 900;
+      border: 2px solid #e2e8f0;
+    }
+
+    .playing-card-visual.red-suit {
+      color: #dc2626;
+    }
+
+    .race-track {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .race-lane {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+    }
+
+    .race-bar-wrap {
+      flex: 1;
+      height: 12px;
+      background: rgba(0, 0, 0, 0.45);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .race-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--purple), var(--pink), var(--cyan));
+      border-radius: 999px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 3, 10, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: #101028;
+      border: 1px solid rgba(236, 72, 153, 0.5);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--glow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #080818;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .pending-drink-box {
+      background: rgba(236, 72, 153, 0.12);
+      border: 1px solid rgba(236, 72, 153, 0.48);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pending-drink-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #fbcfe8;
+    }
+
+    .pending-drink-choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .choice-drink-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .choice-drink-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.16);
+    }
+
+    .player-row-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .player-row {
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drink-badge-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: #fde68a;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .del-player-btn {
+      background: none;
+      border: none;
+      color: #fda4af;
+      font-weight: 900;
+      font-size: 1.05rem;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 8px;
+    }
+
+    .row-flex > * {
+      flex: 1;
+    }
+
+    .toast-msg {
+      font-size: 0.82rem;
+      color: var(--cyan);
+      font-weight: 700;
+      min-height: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">TIZ</span>
+        <span style="font-size:0.82rem;color:var(--muted);font-weight:700;">NEON PARTY</span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="icon-btn" id="openCustomCardBtn">＋ <span id="addCardLabel">Carte</span></button>
+        <button class="icon-btn lang-btn" id="langToggleBtn">🇫🇷 FR</button>
+      </div>
+    </header>
+
+    <section id="homeView" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="vip-banner">
+        <div>
+          <h1 class="vip-title" id="bannerTitle">TIZ Party Deck — 14 Modes</h1>
+          <p class="vip-sub" id="bannerSub">100 Soft + 100 Spicy / mode • Boisson choisie par joueur.</p>
+        </div>
+        <div style="font-size:1.8rem;">🍻</div>
+      </div>
+
+      <button class="players-pill" id="playersBtnHome">
+        <span>👥</span>
+        <span id="playersPillText">Joueurs (6)</span>
+      </button>
+
+      <div class="mode-grid" id="modeGrid"></div>
+    </section>
+
+    <section id="setupView" class="hidden" style="flex:1;display:flex;flex-direction:column;gap:14px;">
+      <div class="setup-header">
+        <button class="icon-btn" id="backFromSetupBtn">← <span id="backTxt1">Retour</span></button>
+        <h2 class="setup-title" id="setupModeTitle">Mode</h2>
+        <button class="icon-btn" id="rulesFromSetupBtn">?</button>
+      </div>
+
+      <button class="players-pill" id="playersBtnSetup">
+        <span>👥</span>
+        <span id="playersPillSetupText">Joueurs (6)</span>
+      </button>
+
+      <div class="intensity-list" id="intensityList"></div>
+
+      <div id="teamSetupBox" class="hidden" style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+        <div style="font-weight:800;font-size:0.9rem;color:var(--cyan);">Équipes / Teams</div>
+        <div class="row-flex">
+          <input type="text" id="teamAInput" placeholder="Team A" />
+          <input type="text" id="teamBInput" placeholder="Team B" />
+        </div>
+      </div>
+
+      <button class="primary-cta" id="launchGameBtn">Lancer la partie</button>
+    </section>
+
+    <section id="gameView" class="stage hidden">
+      <div class="setup-header">
+        <button class="icon-btn" id="backFromGameBtn">← <span id="backTxt2">Modes</span></button>
+        <h2 class="setup-title" id="gameModeTitle">Mode</h2>
+        <button class="icon-btn" id="rulesFromGameBtn">?</button>
+      </div>
+
+      <div class="meta-row">
+        <span class="tag" id="gameIntensityTag">SOFT</span>
+        <span class="tag" id="deckCountTag">1 / 100</span>
+        <span class="tag amber" id="gameForfeitTag">🍺 2 gorgées</span>
+        <span class="tag cyan" id="gamePlayerTag">Joueur : —</span>
+      </div>
+
+      <div class="play-card" id="playCard">
+        <div class="card-kicker" id="cardKicker">CARTE</div>
+        <p class="card-prompt" id="cardPrompt">...</p>
+        <p class="card-sub" id="cardSub"></p>
+        <div class="forfeit-banner" id="cardForfeitText">🍻 Refus / Pass : 2 gorgées</div>
+        <div id="modeInteractiveZone" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;"></div>
+      </div>
+
+      <button class="drink-btn" id="passDrinkBtn">🍻 Je bois & je passe →</button>
+
+      <div class="bottom-controls">
+        <button class="icon-btn" id="rerollBtn" title="Shuffle Deck">🔀</button>
+        <button class="next-btn" id="nextCardBtn">Suivant →</button>
+        <button class="icon-btn" id="playersBtnGame" title="Players">👥</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Players & Per-Player Drink Modal -->
+  <div class="modal-backdrop" id="playersModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="playersModalTitle">Joueurs & Boissons</h3>
+        <button class="icon-btn" data-close="playersModal">✕</button>
+      </div>
+      <div class="row-flex">
+        <input type="text" id="newPlayerInput" placeholder="Prénom..." maxlength="24" />
+        <button class="mini-btn pink" id="addPlayerBtn">+</button>
+      </div>
+
+      <div class="pending-drink-box hidden" id="pendingDrinkBox">
+        <div class="pending-drink-title" id="pendingDrinkTitle">Choisis le mode pour ... :</div>
+        <div class="pending-drink-choices">
+          <button type="button" class="choice-drink-btn" id="pickSoftBtn">🥤 Soft</button>
+          <button type="button" class="choice-drink-btn" id="pickBeerBtn">🍺 Bière</button>
+          <button type="button" class="choice-drink-btn" id="pickShotBtn">🥃 Shot</button>
+          <button type="button" class="choice-drink-btn" id="pickBothBtn">🍻 Bière et shot</button>
+        </div>
+      </div>
+
+      <p id="playersDrinkHint" style="margin:0;font-size:0.78rem;color:var(--muted);">
+        Tape un prénom puis choisis son mode. Clique sur le badge d'un joueur pour changer.
+      </p>
+      <div class="player-row-list" id="playerChips"></div>
+      <div class="row-flex">
+        <button class="mini-btn" id="shufflePlayersBtn">🔀 Mélanger</button>
+        <button class="mini-btn" id="resetPlayersBtn">↺ Défaut</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Card Modal -->
+  <div class="modal-backdrop" id="customCardModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="customModalTitle">Ajouter une carte perso</h3>
+        <button class="icon-btn" data-close="customCardModal">✕</button>
+      </div>
+      <select id="customModeSelect"></select>
+      <select id="customIntensitySelect">
+        <option value="soft">Soft</option>
+        <option value="hot">Hot</option>
+      </select>
+      <textarea id="customTextInput" rows="3" placeholder="{player}, fais un gage ou bois 2 gorgées !"></textarea>
+      <input type="text" id="customExtraInput" placeholder="Option B / Réponse (optionnel)" />
+      <div class="toast-msg" id="customCardFeedback"></div>
+      <button class="primary-cta" id="saveCustomCardBtn">Enregistrer</button>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="modal-backdrop" id="rulesModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="rulesModalTitle">Règles</h3>
+        <button class="icon-btn" data-close="rulesModal">✕</button>
+      </div>
+      <p id="rulesModalBody" style="margin:0;line-height:1.5;color:#e2e8f0;"></p>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "tiz_neon_party_v1";
+    const DEFAULT_PLAYERS = [
+      { name: "Tim", drink: "beer" },
+      { name: "Alex", drink: "shot" },
+      { name: "Léna", drink: "both" },
+      { name: "Noah", drink: "soft" },
+      { name: "Chloé", drink: "beer" },
+      { name: "Max", drink: "both" }
+    ];
+    const DRINK_MODES = ["soft", "beer", "shot", "both"];
+
+    const DRINK_OPTIONS = [
+      { id: "soft", fr: "🥤 Soft", en: "🥤 Soft" },
+      { id: "beer", fr: "🍺 Bière", en: "🍺 Beer" },
+      { id: "shot", fr: "🥃 Shot", en: "🥃 Shot" },
+      { id: "both", fr: "🍻 Bière et shot", en: "🍻 Beer & Shot" }
+    ];
+
+    const MODES = [
+      { id: "yes_no", art: "✅❌", topFr: "Yes or No,", mainFr: "NO EXPLAINING", topEn: "Yes or No,", mainEn: "NO EXPLAINING", color: "c-green", hasIntensity: true, rulesFr: "Réponds uniquement par Oui ou Non sans te justifier ! Si tu passes ou t'expliques, tu bois.", rulesEn: "Answer strictly Yes or No with zero explanation! Pass or explain = drink." },
+      { id: "truth_or_dare", art: "🎲🔥", topFr: "Truth or", mainFr: "DARE", topEn: "Truth or", mainEn: "DARE", color: "c-pink", hasIntensity: true, rulesFr: "Choisis Vérité ou Action. Si tu refuses ou passes, tu prends ta pénalité.", rulesEn: "Pick Truth or Dare. Refuse or pass = take your drink penalty." },
+      { id: "never_have_i_ever", art: "🤞❄️", topFr: "Never Have I", mainFr: "EVER", topEn: "Never Have I", mainEn: "EVER", color: "c-cyan", hasIntensity: true, rulesFr: "Si tu l'as déjà fait, bois la pénalité adaptée à ton choix.", rulesEn: "If you've done it, drink the penalty matching your drink choice." },
+      { id: "imposter", art: "🕵️🎅", topFr: "Who's the", mainFr: "IMPOSTER", topEn: "Who's the", mainEn: "IMPOSTER", color: "c-purple", hasIntensity: false, rulesFr: "Chacun regarde son mot en secret. L'imposteur démasqué (ou le perdant du vote) boit.", rulesEn: "Check your word secretly. Caught imposter (or wrong voters) drinks." },
+      { id: "would_you_rather", art: "🎁🎁", topFr: "Would You", mainFr: "RATHER", topEn: "Would You", mainEn: "RATHER", color: "c-purple", hasIntensity: true, rulesFr: "Choisis A ou B. Si tu refuses de choisir, tu bois.", rulesEn: "Pick A or B. Refuse to choose = drink." },
+      { id: "most_likely_to", art: "👉🧤", topFr: "Who's Most", mainFr: "LIKELY TO", topEn: "Who's Most", mainEn: "LIKELY TO", color: "c-amber", hasIntensity: true, rulesFr: "La personne la plus désignée boit sa pénalité.", rulesEn: "Whoever gets pointed at the most drinks their penalty." },
+      { id: "dare_chooser", art: "👇👆", topFr: "Dare", mainFr: "CHOOSER", topEn: "Dare", mainEn: "CHOOSER", color: "c-cyan", hasIntensity: true, rulesFr: "Choisis l'option A ou B et fais-la, sinon tu bois.", rulesEn: "Pick A or B and do it, otherwise drink." },
+      { id: "shes_a_10", art: "🔟📉", topFr: "She's a", mainFr: "10", topEn: "She's a", mainEn: "10", color: "c-red", hasIntensity: true, rulesFr: "Donne ta note sur 10. Si tu refuses de noter, tu bois.", rulesEn: "Set your score out of 10. Refuse to rate = drink." },
+      { id: "seven_seconds", art: "🕰️7️⃣", topFr: "7", mainFr: "SECONDS", topEn: "7", mainEn: "SECONDS", color: "c-pink", hasIntensity: false, rulesFr: "Défi raté ou hors chrono = tu bois !", rulesEn: "Fail or run out of time = drink!" },
+      { id: "team_battle", art: "⚡👥", topFr: "Team", mainFr: "BATTLE", topEn: "Team", mainEn: "BATTLE", color: "c-cyan", hasIntensity: false, rulesFr: "L'équipe perdante boit la pénalité du tour.", rulesEn: "Losing team drinks the round penalty." },
+      { id: "big_quiz", art: "💡🧠", topFr: "The Big", mainFr: "QUIZ", topEn: "The Big", mainEn: "QUIZ", color: "c-purple", hasIntensity: false, rulesFr: "Mauvaise réponse = tu bois !", rulesEn: "Wrong answer = drink!" },
+      { id: "kings_cup", art: "👑🃏", topFr: "King's", mainFr: "CUP", topEn: "King's", mainEn: "CUP", color: "c-amber", hasIntensity: false, rulesFr: "Chaque carte indique qui boit ou quelle règle s'applique.", rulesEn: "Each card shows who drinks or applies a rule." },
+      { id: "red_or_black", art: "🟥⬛", topFr: "Red or", mainFr: "BLACK", topEn: "Red or", mainEn: "BLACK", color: "c-red", hasIntensity: false, rulesFr: "Mauvaise couleur = tu bois et ta série repart à 0 !", rulesEn: "Wrong color = drink and your streak resets to 0!" },
+      { id: "horse_race", art: "🐎🏁", topFr: "Horse", mainFr: "RACE", topEn: "Horse", mainEn: "RACE", color: "c-amber", hasIntensity: false, rulesFr: "Les perdants à la fin de la course boivent.", rulesEn: "Losers at the end of the race drink." }
+    ];
+
+    const p2 = (arr) => arr.map(([fr, en]) => ({ fr, en }));
+    const pTod = (arr) => arr.map(([type, fr, en]) => ({ type, fr, en }));
+    const pOpt = (arr) => arr.map(([fr, aFr, bFr, en, aEn, bEn]) => ({ fr, aFr, bFr, en, aEn, bEn }));
+
+    // Builds 100 distinct cards per tier using unique pairs from rich non-repetitive catalogs
+    function build100Unique(modeId, style, seedList) {
+      const seen = new Set();
+      const out = [];
+
+      const pushUnique = (item) => {
+        const key = `${item.fr}|${item.en}|${item.aFr || ""}|${item.bFr || ""}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        out.push(item);
+      };
+
+      for (const entry of seedList) {
+        pushUnique(entry);
+        if (out.length === 100) return out;
+      }
+
+      const frSubjects = style === "hot" ? [
+        "un plan sans lendemain", "un baiser volé en soirée", "un message après minuit", "un coup de foudre express",
+        "un secret brûlant", "un pari risqué", "un regard qui dure trop longtemps", "un ex recontacté à 2h du mat'",
+        "une alchimie immédiate", "un mensonge pour couvrir quelqu'un", "un baiser dans le cou", "un jeu de séduction assumé",
+        "une soirée qui dérape", "un fantasme avoué", "un rapprochement inattendu", "une décision sans filtre",
+        "un coup de poker émotionnel", "une promesse tenue à moitié", "un rendez-vous improvisé", "un défi cap ou pas cap"
+      ] : [
+        "le dernier métro ou bus", "un fou rire en plein silence", "une commande trop copieuse", "un mot de passe oublié",
+        "un réveil reporté dix fois", "une playlist de cinq heures", "un détour inutile", "une excuse de dernière minute",
+        "un changement de plan soudain", "un prénom oublié aussitôt", "un téléphone à 2% de batterie", "un débat sur un film culte",
+        "une cuisson ratée en cuisine", "un objet cherché partout en main", "une sieste qui tourne en nuit", "un achat impulsif",
+        "une mauvaise direction prise ensemble", "un jeu de société trop disputé", "une chanson chantée faux", "une météo mal anticipée"
+      ];
+
+      const enSubjects = style === "hot" ? [
+        "a no-strings hookup", "a stolen kiss at a party", "a midnight text", "instant chemistry",
+        "a juicy secret", "a high-stakes bet", "eye contact that lasts too long", "texting an ex at 2 AM",
+        "immediate attraction", "a cover-up lie", "a kiss on the neck", "bold flirting",
+        "a night that goes wild", "a confessed fantasy", "an unexpected closeness", "an unfiltered choice",
+        "an emotional gamble", "a half-kept promise", "a last-minute meetup", "a bold dare"
+      ] : [
+        "the last train or bus", "an inappropriate laughing fit", "ordering way too much food", "a forgotten password",
+        "ten snoozed alarms", "a five-hour playlist", "a pointless detour", "a last-second bail excuse",
+        "a sudden change of plans", "forgetting a name immediately", "a phone at 2% battery", "a movie debate",
+        "a kitchen disaster", "looking for what is in your hand", "a nap that becomes overnight", "an impulse buy",
+        "taking the wrong turn together", "a fiercely competitive game", "singing out of tune", "misjudging the weather"
+      ];
+
+      const frAngles = style === "hot" ? [
+        (s) => `${s} en after`,
+        (s) => `${s} avec {target}`,
+        (s) => `${s} sans se poser de questions`,
+        (s) => `${s} alors que tout le monde regarde`,
+        (s) => `${s} juste pour sentir le frisson`
+      ] : [
+        (s) => `${s} en soirée`,
+        (s) => `${s} en road trip`,
+        (s) => `${s} avec {target}`,
+        (s) => `${s} sous la pluie`,
+        (s) => `${s} le dimanche soir`
+      ];
+
+      const enAngles = style === "hot" ? [
+        (s) => `${s} at an afterparty`,
+        (s) => `${s} with {target}`,
+        (s) => `${s} without overthinking`,
+        (s) => `${s} while everyone watches`,
+        (s) => `${s} just for the rush`
+      ] : [
+        (s) => `${s} at a hangout`,
+        (s) => `${s} on a road trip`,
+        (s) => `${s} with {target}`,
+        (s) => `${s} in the rain`,
+        (s) => `${s} on a Sunday night`
+      ];
+
+      for (let a = 0; a < frAngles.length && out.length < 100; a++) {
+        for (let i = 0; i < frSubjects.length && out.length < 100; i++) {
+          const fPhrase = frAngles[a](frSubjects[i]);
+          const ePhrase = enAngles[a](enSubjects[i]);
+          const fOther = frAngles[(a + 1) % frAngles.length](frSubjects[(i + 7) % frSubjects.length]);
+          const eOther = enAngles[(a + 1) % enAngles.length](enSubjects[(i + 7) % enSubjects.length]);
+
+          if (modeId === "yes_no") {
+            pushUnique({
+              fr: style === "hot"
+                ? `{player}, as-tu déjà vécu ${fPhrase} ?`
+                : `{player}, as-tu déjà connu ${fPhrase} ?`,
+              en: style === "hot"
+                ? `{player}, have you ever experienced ${ePhrase}?`
+                : `{player}, have you ever had ${ePhrase}?`
+            });
+          } else if (modeId === "truth_or_dare") {
+            const isDare = (a + i) % 2 === 1;
+            pushUnique({
+              type: isDare ? "dare" : "truth",
+              fr: isDare
+                ? (style === "hot"
+                    ? `{player}, joue la scène de ${fPhrase} devant {target} sans rire.`
+                    : `{player}, mime ${fPhrase} en 10 secondes.`)
+                : (style === "hot"
+                    ? `{player}, raconte sans filtre ce que ${fPhrase} a déclenché chez toi.`
+                    : `{player}, quelle est ton anecdote sur ${fPhrase} ?`),
+              en: isDare
+                ? (style === "hot"
+                    ? `{player}, act out ${ePhrase} in front of {target} with a straight face.`
+                    : `{player}, mime ${ePhrase} in 10 seconds.`)
+                : (style === "hot"
+                    ? `{player}, share unfiltered what ${ePhrase} triggered for you.`
+                    : `{player}, what's your story around ${ePhrase}?`)
+            });
+          } else if (modeId === "never_have_i_ever") {
+            pushUnique({
+              fr: `Je n'ai jamais vécu ${fPhrase}.`,
+              en: `Never have I ever experienced ${ePhrase}.`
+            });
+          } else if (modeId === "would_you_rather") {
+            pushUnique({
+              fr: `{player}, tu préfères...`,
+              aFr: `Assumer ${fPhrase}`,
+              bFr: `Assumer ${fOther}`,
+              en: `{player}, would you rather...`,
+              aEn: `Own ${ePhrase}`,
+              bEn: `Own ${eOther}`
+            });
+          } else if (modeId === "most_likely_to") {
+            pushUnique({
+              fr: `Qui est le plus susceptible de vivre ${fPhrase} ?`,
+              en: `Who is most likely to experience ${ePhrase}?`
+            });
+          } else if (modeId === "dare_chooser") {
+            pushUnique({
+              fr: `Défi pour {player} :`,
+              aFr: `Faire un gage sur : ${fPhrase}`,
+              bFr: `Relever ce défi avec {target} : ${fOther}`,
+              en: `Dare for {player}:`,
+              aEn: `Do a dare on: ${ePhrase}`,
+              bEn: `Take this challenge with {target}: ${eOther}`
+            });
+          } else if (modeId === "shes_a_10") {
+            pushUnique({
+              fr: `C'est un 10, mais elle/il provoque toujours ${fPhrase}.`,
+              en: `They're a 10, but always bring ${ePhrase}.`
+            });
+          }
+        }
+      }
+
+      return out.slice(0, 100);
+    }
+
+    const SEED = {
+      yes_no: {
+        soft: p2([
+          ["{player}, as-tu déjà menti sur ton score en jeu vidéo ?", "{player}, have you ever lied about your score in a video game?"],
+          ["{player}, accepterais-tu de couper tous tes réseaux pendant 2 semaines ?", "{player}, would you quit all social media for 2 weeks?"],
+          ["{player}, as-tu déjà envoyé un message à la mauvaise personne ?", "{player}, have you ever sent a text to the wrong person?"],
+          ["{player}, as-tu déjà fait semblant de comprendre une blague ?", "{player}, have you ever pretended to get a joke when you didn't?"],
+          ["{player}, as-tu déjà oublié l'anniversaire d'un proche ?", "{player}, have you ever forgotten a close friend's birthday?"],
+          ["{player}, as-tu déjà mis plus de 10 réveils le matin ?", "{player}, have you ever set more than 10 morning alarms?"],
+          ["{player}, as-tu déjà blâmé le lag ou la manette après une défaite ?", "{player}, have you ever blamed lag or your controller after losing?"],
+          ["{player}, ferais-tu un road trip improvisé demain matin ?", "{player}, would you go on a spontaneous road trip tomorrow morning?"],
+          ["{player}, as-tu déjà ri à un moment complètement déplacé ?", "{player}, have you ever laughed at a totally inappropriate moment?"],
+          ["{player}, accepterais-tu de rester en mode avion pendant 3 heures ?", "{player}, would you stay in airplane mode for 3 hours?"]
+        ]),
+        hot: p2([
+          ["{player}, as-tu déjà embrassé quelqu'un juste parce que l'ambiance était électrique ?", "{player}, have you ever kissed someone just because the tension was electric?"],
+          ["{player}, as-tu déjà eu envie de coucher avec quelqu'un ici ce soir ?", "{player}, have you ever wanted to hook up with someone here tonight?"],
+          ["{player}, laisserais-tu {target} envoyer le message de ton choix à ton dernier crush ?", "{player}, would you let {target} send a text of their choice to your latest crush?"],
+          ["{player}, as-tu déjà franchi une vraie limite dans le dos de quelqu'un ?", "{player}, have you ever crossed a serious line behind someone's back?"],
+          ["{player}, embrasserais-tu {target} dans le cou ou sur les lèvres si on te payait un verre ?", "{player}, would you kiss {target}'s neck or lips for a drink?"],
+          ["{player}, as-tu déjà eu un plan sans lendemain que tu n'as jamais assumé ?", "{player}, have you ever had a hookup you never owned up to?"],
+          ["{player}, as-tu déjà menti à un(e) partenaire sur où tu étais ou avec qui ?", "{player}, have you ever lied to a partner about where or who you were with?"],
+          ["{player}, coucherais-tu avec {target} sans attaches s'il n'y avait aucun jugement ?", "{player}, would you hook up with {target} with zero strings and zero judgment?"]
+        ])
+      },
+      truth_or_dare: {
+        soft: pTod([
+          ["truth", "{player}, quel est ton pire réflexe en soirée ?", "{player}, what's your worst party habit?"],
+          ["truth", "{player}, quelle est la recherche Google la plus random que tu aies faite ?", "{player}, what's the most random Google search you've made?"],
+          ["truth", "{player}, quel est le pire achat impulsif que tu aies fait ?", "{player}, what's the worst impulse buy you've ever made?"],
+          ["truth", "{player}, quelle règle de vie tu ne respectes jamais ?", "{player}, what rule of life do you never follow?"],
+          ["dare", "{player}, parle avec un accent étranger pendant les 3 prochains tours.", "{player}, speak with a foreign accent for the next 3 rounds."],
+          ["dare", "{player}, fais 15 pompes ou 20 squats devant tout le monde.", "{player}, do 15 pushups or 20 squats in front of everyone."],
+          ["dare", "{player}, commente le prochain tour de {target} comme un commentateur sportif.", "{player}, commentate {target}'s next turn like a sports caster."],
+          ["dare", "{player}, laisse {target} choisir ta prochaine pose photo.", "{player}, let {target} pick your next photo pose."]
+        ]),
+        hot: pTod([
+          ["truth", "{player}, quel est ton fantasme ou ton désir le plus osé que tu n'aies jamais dit à voix haute ?", "{player}, what's the boldest fantasy or desire you've never said out loud?"],
+          ["truth", "{player}, qui ici ferait le meilleur plan d'un soir selon toi, et pourquoi ?", "{player}, who here would be the best one-night stand in your opinion, and why?"],
+          ["truth", "{player}, quel est l'endroit le plus risqué ou inattendu où tu aies déjà embrassé ou couché ?", "{player}, what's the wildest or most unexpected place you've hooked up?"],
+          ["truth", "{player}, as-tu déjà eu envie de quelqu'un qui était déjà en couple ?", "{player}, have you ever wanted someone who was already taken?"],
+          ["dare", "{player}, embrasse {target} sur la joue ou le cou sans hésiter — sinon bois.", "{player}, kiss {target}'s cheek or neck without flinching — or drink."],
+          ["dare", "{player}, fais un regard ultra provoquant à {target} pendant 10 secondes sans sourire.", "{player}, give {target} a bold, provocative look for 10 seconds without smiling."],
+          ["dare", "{player}, chuchote à l'oreille de {target} quel est ton point faible.", "{player}, whisper into {target}'s ear what your biggest weakness is."],
+          ["dare", "{player}, colle ton front contre celui de {target} pendant 8 secondes en silence.", "{player}, press your forehead against {target}'s for 8 seconds in silence."]
+        ])
+      },
+      never_have_i_ever: {
+        soft: p2([
+          ["Je n'ai jamais oublié un prénom 5 secondes après l'avoir entendu.", "Never have I ever forgotten a name 5 seconds after hearing it."],
+          ["Je n'ai jamais fait semblant de dormir pour éviter une discussion.", "Never have I ever pretended to be asleep to avoid talking."],
+          ["Je n'ai jamais envoyé un message sur le mauvais groupe.", "Never have I ever sent a message to the wrong group chat."],
+          ["Je n'ai jamais mangé un truc tombé par terre grâce à la règle des 5 secondes.", "Never have I ever eaten dropped food using the 5-second rule."],
+          ["Je n'ai jamais fait nuit blanche pour finir un jeu ou une série.", "Never have I ever pulled an all-nighter for a game or show."]
+        ]),
+        hot: p2([
+          ["Je n'ai jamais couché avec quelqu'un le premier soir.", "Never have I ever hooked up on the first night."],
+          ["Je n'ai jamais eu un plan cul régulier sans sentiments.", "Never have I ever had a regular no-strings hookup."],
+          ["Je n'ai jamais embrassé quelqu'un dans cette pièce ou eu envie de le faire.", "Never have I ever kissed or wanted to kiss someone in this room."],
+          ["Je n'ai jamais envoyé de photo ou de message ultra hot regretté le lendemain.", "Never have I ever sent a super hot text or photo I regretted next day."],
+          ["Je n'ai jamais eu une relation secrète que personne autour de moi ne soupçonnait.", "Never have I ever had a secret hookup nobody suspected."]
+        ])
+      },
+      would_you_rather: {
+        soft: pOpt([
+          ["{player}, tu préfères...", "Arriver toujours 20 min en retard", "Arriver 45 min en avance partout", "{player}, would you rather...", "Always arrive 20 mins late", "Arrive 45 mins early everywhere"],
+          ["{player}, tu préfères...", "Ne plus jamais manger de pizza", "Ne plus jamais boire de café ou boisson énergisante", "{player}, would you rather...", "Never eat pizza again", "Never drink coffee or energy drinks again"],
+          ["{player}, tu préfères...", "Parler en rimes pendant 15 minutes", "Ne communiquer que par gestes pendant 15 minutes", "{player}, would you rather...", "Speak in rhymes for 15 minutes", "Only communicate with gestures for 15 minutes"]
+        ]),
+        hot: pOpt([
+          ["{player}, tu préfères...", "Laisser {target} lire tes messages privés récents", "Boire double pénalité", "{player}, would you rather...", "Let {target} read your recent private DMs", "Drink a double penalty"],
+          ["{player}, tu préfères...", "Révéler ton fantasme le plus osé", "Faire un défi spicy dicté par {target}", "{player}, would you rather...", "Reveal your boldest fantasy", "Do a spicy dare picked by {target}"],
+          ["{player}, tu préfères...", "Un baiser dans le cou de {target}", "Répondre à 3 questions sans filtre de tout le monde", "{player}, would you rather...", "A kiss on {target}'s neck", "Answer 3 unfiltered questions from the room"]
+        ])
+      },
+      most_likely_to: {
+        soft: p2([
+          ["Qui est le plus susceptible de lancer un débat inutile à 2h du mat' ?", "Who is most likely to start a useless debate at 2 AM?"],
+          ["Qui est le plus susceptible de survivre à une apocalypse zombie ?", "Who is most likely to survive a zombie apocalypse?"],
+          ["Qui est le plus susceptible d'arriver en retard à son propre mariage ?", "Who is most likely to be late to their own wedding?"],
+          ["Qui est le plus susceptible de dépenser tout son budget sur un coup de tête ?", "Who is most likely to impulse-spend their whole budget?"]
+        ]),
+        hot: p2([
+          ["Qui est le plus susceptible de finir la soirée avec quelqu'un rencontré ce soir ?", "Who is most likely to end the night with someone met tonight?"],
+          ["Qui est le plus susceptible d'avoir des dossiers ultra chauds sur tout le monde ?", "Who is most likely to have the wildest dirt on everyone?"],
+          ["Qui est le plus susceptible de faire un truc qu'il/elle ne racontera jamais ?", "Who is most likely to do something they'll never tell a soul?"],
+          ["Qui est le plus susceptible de céder à la tentation en premier ?", "Who is most likely to give in to temptation first?"]
+        ])
+      },
+      dare_chooser: {
+        soft: pOpt([
+          ["Choix pour {player} :", "Faire 15 pompes", "Distribuer 2 gorgées à {target}", "Choice for {player}:", "Do 15 pushups", "Give {target} 2 sips"],
+          ["Choix pour {player} :", "Imiter {target} pendant 15 secondes", "Faire 20 squats", "Choice for {player}:", "Imitate {target} for 15 seconds", "Do 20 squats"],
+          ["Choix pour {player} :", "Parler sans dire « oui » ni « non » pendant 2 tours", "Prendre 2 gorgées", "Choice for {player}:", "No 'yes' or 'no' for 2 rounds", "Take 2 sips"]
+        ]),
+        hot: pOpt([
+          ["Défi spicy pour {player} :", "Faire un gage hot choisi par {target}", "Révéler ton dernier plan osé", "Spicy dare for {player}:", "Do a hot dare picked by {target}", "Reveal your last bold hookup"],
+          ["Défi spicy pour {player} :", "Regarder {target} dans les yeux 12s sans rire", "Laisser {target} envoyer un message", "Spicy dare for {player}:", "Lock eyes with {target} for 12s without laughing", "Let {target} send a text"],
+          ["Défi spicy pour {player} :", "Dire qui t'attire le plus ici", "Prendre un shot ou une grosse gorgée", "Spicy dare for {player}:", "Say who attracts you most here", "Take a shot or a big sip"]
+        ])
+      },
+      shes_a_10: {
+        soft: p2([
+          ["C'est un 10, mais elle/il met le lait avant les céréales.", "They're a 10, but they pour milk before cereal."],
+          ["C'est un 10, mais elle/il applaudit quand l'avion atterrit.", "They're a 10, but they clap when the plane lands."],
+          ["C'est un 10, mais elle/il ne connaît aucun film culte.", "They're a 10, but they haven't seen any classic movies."]
+        ]),
+        hot: p2([
+          ["C'est un 10, mais elle/il est zéro au lit.", "They're a 10, but completely dead in bed."],
+          ["C'est un 10, mais elle/il couche avec n'importe qui dès le premier soir.", "They're a 10, but sleeps with anyone on night one."],
+          ["C'est un 10, mais elle/il te ghoste dès le lendemain matin.", "They're a 10, but ghosts you the very next morning."]
+        ])
+      }
+    };
+
+    const EXTRA_CARDS = {
+      imposter: [
+        { wordFr: "Boîte de nuit", impFr: "Bibliothèque", wordEn: "Nightclub", impEn: "Library" },
+        { wordFr: "Road trip", impFr: "Salle d'attente", wordEn: "Road trip", impEn: "Waiting room" },
+        { wordFr: "VIP", impFr: "Vigile", wordEn: "VIP", impEn: "Bouncer" },
+        { wordFr: "Karaoké", impFr: "Examen oral", wordEn: "Karaoke", impEn: "Oral exam" },
+        { wordFr: "Pizza", impFr: "Salade verte", wordEn: "Pizza", impEn: "Green salad" },
+        { wordFr: "Moto sportive", impFr: "Trottinette", wordEn: "Sportbike", impEn: "Kick scooter" }
+      ],
+      seven_seconds: p2([
+        ["{player}, cite 3 marques de motos ou voitures en 7s !", "{player}, name 3 car or bike brands in 7s!"],
+        ["{player}, fais 10 squats en 7s !", "{player}, do 10 squats in 7s!"],
+        ["{player}, cite 3 rappeurs ou artistes en 7s !", "{player}, name 3 artists or rappers in 7s!"],
+        ["{player}, épelle ton prénom à l'envers en 7s !", "{player}, spell your name backwards in 7s!"]
+      ]),
+      team_battle: p2([
+        ["Première équipe à citer 5 capitales marque +1 !", "First team to name 5 capitals scores +1!"],
+        ["Duel pierre-feuille-ciseaux entre {teamA} et {teamB} !", "Rock-paper-scissors duel between {teamA} and {teamB}!"],
+        ["Défi mime : un joueur de chaque équipe fait deviner un sport sans parler.", "Charades: one player per team acts out a sport silently."]
+      ]),
+      big_quiz: [
+        { qFr: "Quel est l'océan le plus grand du monde ?", aFr: "L'océan Pacifique", qEn: "What is the largest ocean?", aEn: "The Pacific Ocean" },
+        { qFr: "Combien de touches a un piano standard ?", aFr: "88 touches", qEn: "How many keys on a standard piano?", aEn: "88 keys" },
+        { qFr: "Quelle planète est surnommée la planète rouge ?", aFr: "Mars", qEn: "Which planet is known as the Red Planet?", aEn: "Mars" },
+        { qFr: "Quel est le métal liquide à température ambiante ?", aFr: "Le mercure", qEn: "Which metal is liquid at room temperature?", aEn: "Mercury" }
+      ],
+      kings_cup: [
+        { rank: "A", fr: "Cascade : tout le monde boit tant que le précédent n'arrête pas !", en: "Waterfall: everyone drinks until the person before stops!" },
+        { rank: "2", fr: "Toi : désigne quelqu'un pour boire sa pénalité.", en: "You: pick someone to drink their penalty." },
+        { rank: "3", fr: "Moi : tu bois ta pénalité, {player} !", en: "Me: drink your penalty, {player}!" },
+        { rank: "7", fr: "Au ciel : lève la main, le dernier boit !", en: "Heaven: hands up, last one drinks!" },
+        { rank: "10", fr: "Catégories : chacun donne un mot du thème, celui qui bloque boit.", en: "Categories: name items in a category, whoever hesitates drinks." },
+        { rank: "J", fr: "Les gars : tous les garçons boivent.", en: "Guys: all guys drink." },
+        { rank: "Q", fr: "Les filles : toutes les filles boivent.", en: "Girls: all girls drink." },
+        { rank: "K", fr: "Roi : invente une nouvelle règle pour la partie !", en: "King: make a new rule for the game!" }
+      ]
+    };
+
+    const MAIN_7_IDS = [
+      "yes_no",
+      "truth_or_dare",
+      "never_have_i_ever",
+      "would_you_rather",
+      "most_likely_to",
+      "dare_chooser",
+      "shes_a_10"
+    ];
+
+    const CARDS = { ...EXTRA_CARDS };
+    MAIN_7_IDS.forEach((modeId) => {
+      CARDS[modeId] = {
+        soft: build100Unique(modeId, "soft", SEED[modeId].soft),
+        hot: build100Unique(modeId, "hot", SEED[modeId].hot)
+      };
+    });
+
+    const state = {
+      lang: "fr",
+      players: DEFAULT_PLAYERS.map((p) => ({ ...p })),
+      pendingPlayerName: null,
+      currentModeId: null,
+      intensity: "soft",
+      teamA: "Team Tiz",
+      teamB: "Team Glitch",
+      teamScores: [0, 0],
+      imposterStep: 0,
+      imposterRevealed: false,
+      currentImposterCard: null,
+      imposterIndices: [],
+      streak: 0,
+      racePositions: { "♠": 0, "♥": 0, "♣": 0, "♦": 0 },
+      raceWinner: null,
+      timerSeconds: 7,
+      customCards: [],
+      deckQueues: {}
+    };
+
+    let timerInterval = null;
+
+    function normalizePlayers(arr) {
+      return arr.map((item) => {
+        if (typeof item === "string") return { name: item, drink: "beer" };
+        return {
+          name: item.name || "Player",
+          drink: DRINK_MODES.includes(item.drink) ? item.drink : "beer"
+        };
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.lang === "fr" || parsed.lang === "en") state.lang = parsed.lang;
+        if (Array.isArray(parsed.players) && parsed.players.length) {
+          state.players = normalizePlayers(parsed.players);
+        }
+        if (typeof parsed.teamA === "string" && parsed.teamA.trim()) state.teamA = parsed.teamA.trim();
+        if (typeof parsed.teamB === "string" && parsed.teamB.trim()) state.teamB = parsed.teamB.trim();
+        if (Array.isArray(parsed.customCards)) state.customCards = parsed.customCards;
+      } catch (_) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            lang: state.lang,
+            players: state.players,
+            teamA: state.teamA,
+            teamB: state.teamB,
+            customCards: state.customCards
+          })
+        );
+      } catch (_) {}
+    }
+
+    function t(fr, en) {
+      return state.lang === "fr" ? fr : en;
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function getModeById(id) {
+      return MODES.find((m) => m.id === id);
+    }
+
+    function getDrinkLabel(drink) {
+      const opt = DRINK_OPTIONS.find((o) => o.id === drink);
+      return opt ? t(opt.fr, opt.en) : t("🍺 Bière", "🍺 Beer");
+    }
+
+    function getPenaltyForPlayer(playerObj) {
+      const drink = playerObj?.drink || "beer";
+      const isHot = state.intensity === "hot";
+
+      if (drink === "soft") {
+        return isHot ? t("3 gorgées (soft)", "3 sips (soft)") : t("2 gorgées (soft)", "2 sips (soft)");
+      }
+      if (drink === "shot") {
+        return isHot ? t("1 shot + 1 gorgée", "1 shot + 1 sip") : t("1 shot", "1 shot");
+      }
+      if (drink === "both") {
+        return isHot ? t("1 shot ou 3 gorgées", "1 shot or 3 sips") : t("1 shot ou 2 gorgées", "1 shot or 2 sips");
+      }
+      return isHot ? t("3 gorgées", "3 sips") : t("2 gorgées", "2 sips");
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getCardsForMode(modeId, intensity) {
+      const base = CARDS[modeId];
+      const custom = state.customCards.filter((c) => c.modeId === modeId);
+      if (Array.isArray(base)) return [...base, ...custom];
+      if (base && typeof base === "object") {
+        if (intensity === "hot") {
+          return [...(base.hot || []), ...custom.filter((c) => c.intensity === "hot")];
+        }
+        if (intensity === "random") {
+          return [...(base.soft || []), ...(base.hot || []), ...custom];
+        }
+        return [...(base.soft || []), ...custom.filter((c) => c.intensity !== "hot")];
+      }
+      return custom;
+    }
+
+    function drawFromDeck(modeId, intensity, subFilter = null, forceReshuffle = false) {
+      const pool = getCardsForMode(modeId, intensity);
+      const filtered = subFilter ? pool.filter(subFilter) : pool;
+      const activePool = filtered.length ? filtered : pool;
+      const key = `${modeId}_${intensity}_${subFilter ? "sub" : "all"}`;
+
+      if (forceReshuffle || !state.deckQueues[key] || state.deckQueues[key].cards.length === 0) {
+        state.deckQueues[key] = {
+          cards: shuffleArray(activePool),
+          total: activePool.length,
+          drawn: 0
+        };
+      }
+
+      const q = state.deckQueues[key];
+      const card = q.cards.pop();
+      q.drawn += 1;
+      return { card, drawn: q.drawn, total: q.total };
+    }
+
+    function getDrawPlayers() {
+      const list = state.players.length ? state.players : DEFAULT_PLAYERS;
+      const playerObj = pickRandom(list);
+      const others = list.filter((x) => x.name !== playerObj.name);
+      const targetObj = others.length ? pickRandom(others) : playerObj;
+      return {
+        player: playerObj.name,
+        target: targetObj.name,
+        playerObj,
+        targetObj
+      };
+    }
+
+    function formatText(str, ctx = {}) {
+      return (str || "")
+        .replaceAll("{player}", ctx.player || "Tim")
+        .replaceAll("{target}", ctx.target || "Alex")
+        .replaceAll("{teamA}", state.teamA || "Team A")
+        .replaceAll("{teamB}", state.teamB || "Team B");
+    }
+
+    function updateChromeTexts() {
+      document.getElementById("langToggleBtn").textContent = state.lang === "fr" ? "🇫🇷 FR" : "🇬🇧 EN";
+      document.getElementById("addCardLabel").textContent = t("Carte", "Card");
+      document.getElementById("bannerTitle").textContent = t("TIZ Party Deck — 14 Modes", "TIZ Party Deck — 14 Modes");
+      document.getElementById("bannerSub").textContent = t(
+        "100 Soft + 100 Spicy / mode • Boisson choisie par joueur.",
+        "100 Soft + 100 Spicy / mode • Drink set per player."
+      );
+      const lbl = `${t("Joueurs", "Players")} (${state.players.length})`;
+      document.getElementById("playersPillText").textContent = lbl;
+      document.getElementById("playersPillSetupText").textContent = lbl;
+      document.getElementById("playersDrinkHint").textContent = t(
+        "Tape un prénom puis choisis son mode. Clique sur le badge d'un joueur pour changer.",
+        "Type a name then pick their mode. Tap a player's badge anytime to switch."
+      );
+      document.getElementById("pickSoftBtn").textContent = t("🥤 Soft", "🥤 Soft");
+      document.getElementById("pickBeerBtn").textContent = t("🍺 Bière", "🍺 Beer");
+      document.getElementById("pickShotBtn").textContent = t("🥃 Shot", "🥃 Shot");
+      document.getElementById("pickBothBtn").textContent = t("🍻 Bière et shot", "🍻 Beer & Shot");
+      if (state.pendingPlayerName) {
+        document.getElementById("pendingDrinkTitle").textContent = t(
+          `Choisis le mode pour ${state.pendingPlayerName} :`,
+          `Pick mode for ${state.pendingPlayerName}:`
+        );
+      }
+      document.getElementById("backTxt1").textContent = t("Retour", "Back");
+      document.getElementById("backTxt2").textContent = t("Modes", "Modes");
+      document.getElementById("launchGameBtn").textContent = t("Lancer la partie", "Launch");
+      document.getElementById("nextCardBtn").textContent = t("Suivant →", "Next →");
+      renderModeGrid();
+    }
+
+    function renderModeGrid() {
+      const grid = document.getElementById("modeGrid");
+      grid.innerHTML = "";
+      MODES.forEach((m) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "mode-card";
+        card.innerHTML = `<div class="mode-art">${m.art}</div><div class="mode-name-top">${t(m.topFr, m.topEn)}</div><div class="mode-name-main ${m.color}">${t(m.mainFr, m.mainEn)}</div>`;
+        card.onclick = () => openSetup(m.id);
+        grid.appendChild(card);
+      });
+    }
+
+    function showView(viewId) {
+      ["homeView", "setupView", "gameView"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function openSetup(modeId) {
+      stopTimer();
+      state.currentModeId = modeId;
+      const mode = getModeById(modeId);
+      document.getElementById("setupModeTitle").textContent = `${t(mode.topFr, mode.topEn)} ${t(mode.mainFr, mode.mainEn)}`;
+      const listEl = document.getElementById("intensityList");
+      listEl.innerHTML = "";
+
+      if (mode.hasIntensity) {
+        listEl.classList.remove("hidden");
+        const opts = [
+          { id: "soft", icon: "🧊", title: "Soft", desc: t("100 cartes soft • Ambiance & défis.", "100 soft cards • Fun & social.") },
+          { id: "hot", icon: "🔥", title: "Hot", desc: t("100 cartes spicy sans filtre • Pénalités relevées.", "100 unfiltered spicy cards • Stronger penalties.") },
+          { id: "random", icon: "🎲", title: "Random", desc: t("200 cartes (100 Soft + 100 Hot).", "200 cards (100 Soft + 100 Hot).") }
+        ];
+        opts.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `intensity-card ${state.intensity === opt.id ? "active" : ""}`;
+          btn.innerHTML = `<div class="intensity-icon">${opt.icon}</div><div class="intensity-info"><h3>${opt.title}</h3><p>${opt.desc}</p></div>`;
+          btn.onclick = () => {
+            state.intensity = opt.id;
+            openSetup(modeId);
+          };
+          listEl.appendChild(btn);
+        });
+      } else {
+        listEl.classList.add("hidden");
+        state.intensity = "standard";
+      }
+
+      const teamBox = document.getElementById("teamSetupBox");
+      teamBox.classList.toggle("hidden", modeId !== "team_battle");
+      if (modeId === "team_battle") {
+        document.getElementById("teamAInput").value = state.teamA;
+        document.getElementById("teamBInput").value = state.teamB;
+      }
+      showView("setupView");
+    }
+
+    function initImposterRound() {
+      const { card } = drawFromDeck("imposter", "standard");
+      state.currentImposterCard = card;
+      state.imposterStep = 0;
+      state.imposterRevealed = false;
+      const count = Math.max(2, state.players.length);
+      const impCount = count >= 5 ? 2 : 1;
+      const idx = shuffleArray(Array.from({ length: count }, (_, i) => i));
+      state.imposterIndices = idx.slice(0, impCount);
+    }
+
+    function launchGame() {
+      stopTimer();
+      state.deckQueues = {};
+      const mode = getModeById(state.currentModeId);
+      if (state.currentModeId === "team_battle") {
+        state.teamA = document.getElementById("teamAInput").value.trim() || "Team A";
+        state.teamB = document.getElementById("teamBInput").value.trim() || "Team B";
+        state.teamScores = [0, 0];
+        saveState();
+      }
+      if (state.currentModeId === "horse_race") {
+        state.racePositions = { "♠": 0, "♥": 0, "♣": 0, "♦": 0 };
+        state.raceWinner = null;
+      }
+      if (state.currentModeId === "imposter") initImposterRound();
+      state.streak = 0;
+      document.getElementById("gameModeTitle").textContent = `${t(mode.topFr, mode.topEn)} ${t(mode.mainFr, mode.mainEn)}`;
+      showView("gameView");
+      renderCard();
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("timerNumEl");
+      if (el) {
+        el.textContent = `${Math.max(0, state.timerSeconds)}s`;
+        el.classList.toggle("danger", state.timerSeconds <= 2);
+      }
+    }
+
+    function startSevenSecondsTimer() {
+      stopTimer();
+      state.timerSeconds = 7;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        state.timerSeconds -= 1;
+        updateTimerDisplay();
+        if (state.timerSeconds <= 0) stopTimer();
+      }, 1000);
+    }
+
+    function syncPenaltyUI(ctx) {
+      const pen = getPenaltyForPlayer(ctx.playerObj);
+      document.getElementById("gameForfeitTag").textContent = `${ctx.player} : ${pen}`;
+      document.getElementById("cardForfeitText").textContent = t(
+        `🍻 Pas de réponse / Refus : ${ctx.player} boit ${pen}`,
+        `🍻 Skip / Dare refused: ${ctx.player} drinks ${pen}`
+      );
+      document.getElementById("passDrinkBtn").textContent = t(
+        `🍻 ${ctx.player} boit (${pen}) & passe →`,
+        `🍻 ${ctx.player} drinks (${pen}) & skips →`
+      );
+    }
+
+    function renderCard(forceReshuffle = false) {
+      stopTimer();
+      const modeId = state.currentModeId;
+      const ctx = getDrawPlayers();
+      const kickerEl = document.getElementById("cardKicker");
+      const promptEl = document.getElementById("cardPrompt");
+      const subEl = document.getElementById("cardSub");
+      const zoneEl = document.getElementById("modeInteractiveZone");
+      const deckTag = document.getElementById("deckCountTag");
+      zoneEl.innerHTML = "";
+      subEl.textContent = "";
+
+      const intTag = document.getElementById("gameIntensityTag");
+      intTag.textContent = state.intensity.toUpperCase();
+      intTag.className = `tag ${state.intensity === "hot" ? "hot" : ""}`;
+      document.getElementById("gamePlayerTag").textContent = `${t("Joueur", "Player")}: ${ctx.player}`;
+      deckTag.textContent = "∞";
+      syncPenaltyUI(ctx);
+
+      if (modeId === "imposter") {
+        const players = state.players.length ? state.players : DEFAULT_PLAYERS;
+        deckTag.textContent = `${CARDS.imposter.length} mots`;
+        if (state.imposterStep >= players.length) {
+          kickerEl.textContent = "VOTE";
+          promptEl.textContent = t("Qui est l'imposteur ?", "Who is the imposter?");
+          const rev = document.createElement("button");
+          rev.className = "mini-btn pink";
+          rev.textContent = t("Mot secret", "Secret Word");
+          rev.onclick = () => {
+            subEl.textContent = state.lang === "fr" ? state.currentImposterCard.wordFr : state.currentImposterCard.wordEn;
+          };
+          const nr = document.createElement("button");
+          nr.className = "mini-btn";
+          nr.textContent = t("Nouvelle manche", "New Round");
+          nr.onclick = () => {
+            initImposterRound();
+            renderCard();
+          };
+          zoneEl.append(rev, nr);
+          return;
+        }
+        const curObj = players[state.imposterStep];
+        syncPenaltyUI({ player: curObj.name, playerObj: curObj });
+        kickerEl.textContent = `${state.imposterStep + 1}/${players.length} — ${curObj.name}`;
+        if (!state.imposterRevealed) {
+          promptEl.textContent = `${curObj.name}, ${t("appuie pour voir", "tap to reveal")}`;
+          const b = document.createElement("button");
+          b.className = "mini-btn pink";
+          b.textContent = "👁️ Reveal";
+          b.onclick = () => {
+            state.imposterRevealed = true;
+            renderCard();
+          };
+          zoneEl.appendChild(b);
+        } else {
+          const imp = state.imposterIndices.includes(state.imposterStep);
+          promptEl.textContent = imp
+            ? t("🕵️ IMPOSTEUR", "🕵️ IMPOSTER")
+            : (state.lang === "fr" ? state.currentImposterCard.wordFr : state.currentImposterCard.wordEn);
+          subEl.textContent = imp
+            ? (state.lang === "fr" ? state.currentImposterCard.impFr : state.currentImposterCard.impEn)
+            : "";
+          const h = document.createElement("button");
+          h.className = "mini-btn";
+          h.textContent = t("Suivant", "Next");
+          h.onclick = () => {
+            state.imposterRevealed = false;
+            state.imposterStep += 1;
+            renderCard();
+          };
+          zoneEl.appendChild(h);
+        }
+        return;
+      }
+
+      if (modeId === "truth_or_dare") {
+        const draw = (ft) => {
+          const filter = ft === "truth" || ft === "dare" ? (c) => c.type === ft : null;
+          const { card: c, drawn, total } = drawFromDeck("truth_or_dare", state.intensity, filter, forceReshuffle);
+          deckTag.textContent = `${drawn} / ${total}`;
+          kickerEl.textContent = c.type.toUpperCase();
+          promptEl.textContent = formatText(state.lang === "fr" ? c.fr : c.en, ctx);
+        };
+        draw("random");
+        const row = document.createElement("div");
+        row.className = "sub-actions";
+        [["truth", "Truth"], ["dare", "Dare"], ["random", "Random"]].forEach(([k, lbl]) => {
+          const b = document.createElement("button");
+          b.className = "mini-btn";
+          b.textContent = lbl;
+          b.onclick = () => draw(k);
+          row.appendChild(b);
+        });
+        zoneEl.appendChild(row);
+        return;
+      }
+
+      if (modeId === "would_you_rather" || modeId === "dare_chooser") {
+        const { card: c, drawn, total } = drawFromDeck(modeId, state.intensity, null, forceReshuffle);
+        deckTag.textContent = `${drawn} / ${total}`;
+        kickerEl.textContent = t("CHOIX", "CHOICE");
+        promptEl.textContent = formatText(state.lang === "fr" ? c.fr : c.en, ctx);
+        const a = document.createElement("button");
+        a.className = "mini-btn";
+        a.style.width = "100%";
+        a.textContent = `A — ${formatText(state.lang === "fr" ? c.aFr : c.aEn, ctx)}`;
+        const b = document.createElement("button");
+        b.className = "mini-btn";
+        b.style.width = "100%";
+        b.textContent = `B — ${formatText(state.lang === "fr" ? c.bFr : c.bEn, ctx)}`;
+        a.onclick = () => {
+          a.classList.add("selected");
+          b.classList.remove("selected");
+        };
+        b.onclick = () => {
+          b.classList.add("selected");
+          a.classList.remove("selected");
+        };
+        zoneEl.append(a, b);
+        return;
+      }
+
+      if (modeId === "shes_a_10") {
+        const { card: c, drawn, total } = drawFromDeck("shes_a_10", state.intensity, null, forceReshuffle);
+        deckTag.textContent = `${drawn} / ${total}`;
+        kickerEl.textContent = "0 - 10";
+        promptEl.textContent = formatText(state.lang === "fr" ? c.fr : c.en, ctx);
+        const out = document.createElement("div");
+        out.style.cssText = "font-size:1.6rem;font-weight:900;color:var(--pink);";
+        out.textContent = "7 / 10";
+        const sl = document.createElement("input");
+        sl.type = "range";
+        sl.min = "0";
+        sl.max = "10";
+        sl.step = "0.5";
+        sl.value = "7";
+        sl.oninput = () => {
+          out.textContent = `${sl.value} / 10`;
+        };
+        zoneEl.append(out, sl);
+        return;
+      }
+
+      if (modeId === "seven_seconds") {
+        const { card: c, drawn, total } = drawFromDeck("seven_seconds", "standard", null, forceReshuffle);
+        deckTag.textContent = `${drawn} / ${total}`;
+        kickerEl.textContent = "7s";
+        promptEl.textContent = formatText(state.lang === "fr" ? c.fr : c.en, ctx);
+        state.timerSeconds = 7;
+        const num = document.createElement("div");
+        num.id = "timerNumEl";
+        num.className = "timer-num";
+        num.textContent = "7s";
+        const st = document.createElement("button");
+        st.className = "mini-btn pink";
+        st.textContent = "▶ Start";
+        st.onclick = startSevenSecondsTimer;
+        zoneEl.append(num, st);
+        return;
+      }
+
+      if (modeId === "team_battle") {
+        const { card: c, drawn, total } = drawFromDeck("team_battle", "standard", null, forceReshuffle);
+        deckTag.textContent = `${drawn} / ${total}`;
+        kickerEl.textContent = "TEAMS";
+        promptEl.textContent = formatText(state.lang === "fr" ? c.fr : c.en, ctx);
+        const wrap = document.createElement("div");
+        wrap.className = "score-grid";
+        [[state.teamA, 0], [state.teamB, 1]].forEach(([nm, idx]) => {
+          const box = document.createElement("div");
+          box.className = "team-box";
+          const val = document.createElement("div");
+          val.className = "team-score";
+          val.textContent = String(state.teamScores[idx]);
+          const plus = document.createElement("button");
+          plus.className = "mini-btn pink";
+          plus.textContent = "+1";
+          plus.onclick = () => {
+            state.teamScores[idx] += 1;
+            val.textContent = String(state.teamScores[idx]);
+          };
+          const title = document.createElement("div");
+          title.style.fontWeight = "800";
+          title.textContent = nm;
+          box.append(title, val, plus);
+          wrap.appendChild(box);
+        });
+        zoneEl.appendChild(wrap);
+        return;
+      }
+
+      if (modeId === "big_quiz") {
+        const { card: c, drawn, total } = drawFromDeck("big_quiz", "standard", null, forceReshuffle);
+        deckTag.textContent = `${drawn} / ${total}`;
+        kickerEl.textContent = "QUIZ";
+        promptEl.textContent = state.lang === "fr" ? c.qFr : c.qEn;
+        const ans = document.createElement("div");
+        ans.style.cssText = "font-weight:800;color:var(--cyan);display:none;";
+        ans.textContent = state.lang === "fr" ? c.aFr : c.aEn;
+        const rev = document.createElement("button");
+        rev.className = "mini-btn pink";
+        rev.textContent = t("Réponse", "Answer");
+        rev.onclick = () => {
+          ans.style.display = "block";
+        };
+        zoneEl.append(rev, ans);
+        return;
+      }
+
+      if (modeId === "kings_cup") {
+        const { card: c, drawn, total } = drawFromDeck("kings_cup", "standard", null, forceReshuffle);
+        deckTag.textContent = `${drawn} / ${total}`;
+        const suit = pickRandom(["♠", "♥", "♣", "♦"]);
+        const red = suit === "♥" || suit === "♦";
+        kickerEl.textContent = `${c.rank}${suit}`;
+        promptEl.textContent = formatText(state.lang === "fr" ? c.fr : c.en, ctx);
+        const vis = document.createElement("div");
+        vis.className = `playing-card-visual ${red ? "red-suit" : ""}`;
+        vis.innerHTML = `<div>${c.rank}${suit}</div><div style="font-size:2rem;text-align:center;">${suit}</div><div style="text-align:right;transform:rotate(180deg);">${c.rank}${suit}</div>`;
+        zoneEl.appendChild(vis);
+        return;
+      }
+
+      if (modeId === "red_or_black") {
+        const rank = pickRandom(["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]);
+        const suit = pickRandom(["♠", "♥", "♣", "♦"]);
+        const col = suit === "♥" || suit === "♦" ? "red" : "black";
+        kickerEl.textContent = `${t("Série", "Streak")}: ${state.streak}`;
+        promptEl.textContent = `${ctx.player}, ${t("Rouge ou Noir ?", "Red or Black?")}`;
+        const res = document.createElement("div");
+        res.style.fontWeight = "800";
+        const guess = (ch) => {
+          if (ch === col) {
+            state.streak += 1;
+            res.style.color = "#4ade80";
+            res.textContent = `${rank}${suit} — OK (${state.streak})`;
+          } else {
+            state.streak = 0;
+            res.style.color = "#f87171";
+            res.textContent = `${rank}${suit} — KO (${getPenaltyForPlayer(ctx.playerObj)})`;
+          }
+        };
+        const r = document.createElement("button");
+        r.className = "mini-btn";
+        r.textContent = "🟥 Red";
+        r.onclick = () => guess("red");
+        const b = document.createElement("button");
+        b.className = "mini-btn";
+        b.textContent = "⬛ Black";
+        b.onclick = () => guess("black");
+        const row = document.createElement("div");
+        row.className = "sub-actions";
+        row.append(r, b);
+        zoneEl.append(row, res);
+        return;
+      }
+
+      if (modeId === "horse_race") {
+        const goal = 7;
+        const suits = ["♠", "♥", "♣", "♦"];
+        if (!state.raceWinner) {
+          const m = pickRandom(suits);
+          state.racePositions[m] = Math.min(goal, state.racePositions[m] + 1);
+          if (state.racePositions[m] >= goal) state.raceWinner = m;
+        }
+        kickerEl.textContent = "RACE";
+        promptEl.textContent = state.raceWinner
+          ? `${t("Gagnant", "Winner")}: ${state.raceWinner}`
+          : t("Suivant pour avancer", "Next to move");
+        const tr = document.createElement("div");
+        tr.className = "race-track";
+        suits.forEach((s) => {
+          const p = state.racePositions[s];
+          const pct = Math.round((p / goal) * 100);
+          tr.innerHTML += `<div class="race-lane"><span>${s}</span><div class="race-bar-wrap"><div class="race-bar-fill" style="width:${pct}%;"></div></div><span>${p}/${goal}</span></div>`;
+        });
+        zoneEl.appendChild(tr);
+        return;
+      }
+
+      const { card: c, drawn, total } = drawFromDeck(modeId, state.intensity, null, forceReshuffle);
+      deckTag.textContent = `${drawn} / ${total}`;
+      kickerEl.textContent = t("CARTE", "CARD");
+      promptEl.textContent = formatText(state.lang === "fr" ? c.fr : c.en, ctx);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      state.pendingPlayerName = null;
+      document.getElementById("pendingDrinkBox").classList.add("hidden");
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function renderPlayersModal() {
+      const list = document.getElementById("playerChips");
+      list.innerHTML = "";
+      state.players.forEach((p, i) => {
+        const row = document.createElement("div");
+        row.className = "player-row";
+        const nameSpan = document.createElement("span");
+        nameSpan.style.fontWeight = "800";
+        nameSpan.textContent = p.name;
+
+        const right = document.createElement("div");
+        right.style.cssText = "display:flex;align-items:center;gap:8px;";
+
+        const drinkBtn = document.createElement("button");
+        drinkBtn.type = "button";
+        drinkBtn.className = "drink-badge-btn";
+        drinkBtn.textContent = getDrinkLabel(p.drink);
+        drinkBtn.onclick = () => {
+          const nextIdx = (DRINK_MODES.indexOf(p.drink) + 1) % DRINK_MODES.length;
+          state.players[i].drink = DRINK_MODES[nextIdx];
+          saveState();
+          renderPlayersModal();
+        };
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "del-player-btn";
+        del.textContent = "×";
+        del.onclick = () => {
+          state.players.splice(i, 1);
+          saveState();
+          renderPlayersModal();
+          updateChromeTexts();
+        };
+
+        right.append(drinkBtn, del);
+        row.append(nameSpan, right);
+        list.appendChild(row);
+      });
+    }
+
+    function askDrinkForPendingName() {
+      const inp = document.getElementById("newPlayerInput");
+      const v = inp.value.trim();
+      if (!v) return;
+      state.pendingPlayerName = v;
+      document.getElementById("pendingDrinkTitle").textContent = t(
+        `Choisis le mode pour ${v} :`,
+        `Pick mode for ${v}:`
+      );
+      document.getElementById("pendingDrinkBox").classList.remove("hidden");
+    }
+
+    function finalizePendingPlayer(drinkType) {
+      if (!state.pendingPlayerName) return;
+      state.players.push({ name: state.pendingPlayerName, drink: drinkType });
+      state.pendingPlayerName = null;
+      document.getElementById("newPlayerInput").value = "";
+      document.getElementById("pendingDrinkBox").classList.add("hidden");
+      saveState();
+      renderPlayersModal();
+      updateChromeTexts();
+    }
+
+    document.getElementById("langToggleBtn").onclick = () => {
+      state.lang = state.lang === "fr" ? "en" : "fr";
+      saveState();
+      updateChromeTexts();
+      if (!document.getElementById("gameView").classList.contains("hidden")) renderCard();
+    };
+
+    ["playersBtnHome", "playersBtnSetup", "playersBtnGame"].forEach((id) => {
+      document.getElementById(id).onclick = () => {
+        renderPlayersModal();
+        openModal("playersModal");
+      };
+    });
+
+    document.getElementById("addPlayerBtn").onclick = askDrinkForPendingName;
+    document.getElementById("newPlayerInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        askDrinkForPendingName();
+      }
+    });
+    document.getElementById("pickSoftBtn").onclick = () => finalizePendingPlayer("soft");
+    document.getElementById("pickBeerBtn").onclick = () => finalizePendingPlayer("beer");
+    document.getElementById("pickShotBtn").onclick = () => finalizePendingPlayer("shot");
+    document.getElementById("pickBothBtn").onclick = () => finalizePendingPlayer("both");
+
+    document.getElementById("shufflePlayersBtn").onclick = () => {
+      state.players = shuffleArray(state.players);
+      saveState();
+      renderPlayersModal();
+    };
+
+    document.getElementById("resetPlayersBtn").onclick = () => {
+      state.players = DEFAULT_PLAYERS.map((p) => ({ ...p }));
+      saveState();
+      renderPlayersModal();
+      updateChromeTexts();
+    };
+
+    document.getElementById("openCustomCardBtn").onclick = () => {
+      const sel = document.getElementById("customModeSelect");
+      sel.innerHTML = "";
+      MODES.forEach((m) => {
+        if (["imposter", "kings_cup", "red_or_black", "horse_race", "seven_seconds", "team_battle"].includes(m.id)) return;
+        const o = document.createElement("option");
+        o.value = m.id;
+        o.textContent = `${t(m.topFr, m.topEn)} ${t(m.mainFr, m.mainEn)}`;
+        sel.appendChild(o);
+      });
+      document.getElementById("customCardFeedback").textContent = "";
+      openModal("customCardModal");
+    };
+
+    document.getElementById("saveCustomCardBtn").onclick = () => {
+      const modeId = document.getElementById("customModeSelect").value;
+      const intensity = document.getElementById("customIntensitySelect").value;
+      const text = document.getElementById("customTextInput").value.trim();
+      const extra = document.getElementById("customExtraInput").value.trim();
+      const fb = document.getElementById("customCardFeedback");
+      if (!text) {
+        fb.textContent = t("Écris une carte avant d'enregistrer.", "Enter card text before saving.");
+        return;
+      }
+      state.customCards.push({
+        modeId,
+        intensity,
+        fr: text,
+        en: text,
+        qFr: text,
+        qEn: text,
+        aFr: extra || "A",
+        aEn: extra || "A",
+        bFr: extra || "B",
+        bEn: extra || "B"
+      });
+      state.deckQueues = {};
+      saveState();
+      document.getElementById("customTextInput").value = "";
+      document.getElementById("customExtraInput").value = "";
+      closeModal("customCardModal");
+    };
+
+    ["rulesFromSetupBtn", "rulesFromGameBtn"].forEach((id) => {
+      document.getElementById(id).onclick = () => {
+        const m = getModeById(state.currentModeId);
+        if (!m) return;
+        document.getElementById("rulesModalTitle").textContent = `${t(m.topFr, m.topEn)} ${t(m.mainFr, m.mainEn)}`;
+        document.getElementById("rulesModalBody").textContent = t(m.rulesFr, m.rulesEn);
+        openModal("rulesModal");
+      };
+    });
+
+    document.getElementById("backFromSetupBtn").onclick = () => {
+      stopTimer();
+      showView("homeView");
+    };
+    document.getElementById("backFromGameBtn").onclick = () => {
+      stopTimer();
+      showView("homeView");
+    };
+    document.getElementById("launchGameBtn").onclick = launchGame;
+    document.getElementById("nextCardBtn").onclick = () => renderCard(false);
+    document.getElementById("passDrinkBtn").onclick = () => renderCard(false);
+    document.getElementById("rerollBtn").onclick = () => renderCard(true);
+    document.getElementById("playCard").onclick = (e) => {
+      if (e.target.closest("button, input, select") || state.currentModeId === "imposter") return;
+      renderCard(false);
+    };
+
+    document.querySelectorAll("[data-close]").forEach((b) => {
+      b.onclick = () => closeModal(b.getAttribute("data-close"));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+      bd.onclick = (e) => {
+        if (e.target === bd) closeModal(bd.id);
+      };
+    });
+
+    loadState();
+    updateChromeTexts();
+  </script>
+</body>
+</html>
